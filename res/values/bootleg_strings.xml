@@ -228,4 +228,8 @@
     <string name="spoof_filter">Filter</string>
     <string name="spoof_no_apps">No matching apps</string>
 
+    <!-- Heads-up -->
+    <string name="heads_up_notifications_enabled_title">Heads-up</string>
+    <string name="heads_up_notifications_enabled_summary">Display priority notifications in a small floating window</string>
+    
 </resources>

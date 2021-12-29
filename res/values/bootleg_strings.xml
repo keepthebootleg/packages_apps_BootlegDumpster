@@ -309,4 +309,8 @@
     <string name="status_bar_battery_percent_text_inside">Inside the icon</string>
     <string name="status_bar_battery_percent_text_next">Next to the icon</string> 
 
+    <!-- Statusbar Tuner -->
+    <string name="statusbar_items_title">Status bar icons</string>
+    <string name="statusbar_items_summary">Tune and toggle your icons</string>
+
 </resources>

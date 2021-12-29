@@ -38,6 +38,14 @@
             android:entryValues="@array/status_bar_battery_percent_values"
             android:defaultValue="0" />
 
+        <!-- SystemUI TUner -->
+        <Preference
+            android:key="icon_manager"
+            android:title="@string/statusbar_items_title"
+            android:summary="@string/statusbar_items_summary">
+            <intent android:action="com.android.settings.action.STATUS_BAR_TUNER" />
+        </Preference>
+
     </PreferenceCategory>
     
     <com.bootleggers.support.preferences.SystemSettingSwitchPreference

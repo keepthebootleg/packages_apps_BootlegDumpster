@@ -28,6 +28,11 @@ import java.util.ArrayList;
 public class QuickSettings extends SettingsPreferenceFragment implements
         OnPreferenceChangeListener {
 
+    private static final String KEY_SHOW_BRIGHTNESS_SLIDER = "qs_show_brightness_slider";
+    private static final String KEY_BRIGHTNESS_SLIDER_POSITION = "qs_brightness_slider_position";
+
+    private ListPreference mShowBrightnessSlider;
+    private ListPreference mBrightnessSliderPosition;
 
     @Override
     public void onCreate(Bundle icicle) {
@@ -38,11 +43,28 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         PreferenceScreen prefScreen = getPreferenceScreen();
         ContentResolver resolver = getActivity().getContentResolver();
 
+        mShowBrightnessSlider = findPreference(KEY_SHOW_BRIGHTNESS_SLIDER);
+        mBrightnessSliderPosition = findPreference(KEY_BRIGHTNESS_SLIDER_POSITION);
+        if (mShowBrightnessSlider != null) {
+            mShowBrightnessSlider.setOnPreferenceChangeListener(this);
+        }
+        if (mBrightnessSliderPosition != null) {
+            boolean showSlider = Settings.Secure.getIntForUser(resolver,
+                    Settings.Secure.QS_SHOW_BRIGHTNESS_SLIDER, 1, UserHandle.USER_CURRENT) > 0;
+            mBrightnessSliderPosition.setEnabled(showSlider);
+        }
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         ContentResolver resolver = getActivity().getContentResolver();
+        if (preference == mShowBrightnessSlider) {
+            int value = Integer.parseInt((String) newValue);
+            if (mBrightnessSliderPosition != null) {
+                mBrightnessSliderPosition.setEnabled(value > 0);
+            }
+            return true;
+        }
         switch (preference.getKey()) {
             default:
                 return false;

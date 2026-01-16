@@ -15,6 +15,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.SwitchPreference;
+import androidx.preference.SwitchPreferenceCompat;
 import android.provider.Settings;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
@@ -30,9 +31,11 @@ public class QuickSettings extends SettingsPreferenceFragment implements
 
     private static final String KEY_SHOW_BRIGHTNESS_SLIDER = "qs_show_brightness_slider";
     private static final String KEY_BRIGHTNESS_SLIDER_POSITION = "qs_brightness_slider_position";
+    private static final String KEY_SHOW_AUTO_BRIGHTNESS = "qs_show_auto_brightness";
 
     private ListPreference mShowBrightnessSlider;
     private ListPreference mBrightnessSliderPosition;
+    private SwitchPreferenceCompat mShowAutoBrightness;
 
     @Override
     public void onCreate(Bundle icicle) {
@@ -48,10 +51,22 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         if (mShowBrightnessSlider != null) {
             mShowBrightnessSlider.setOnPreferenceChangeListener(this);
         }
+        boolean showSlider = Settings.Secure.getIntForUser(resolver,
+                Settings.Secure.QS_SHOW_BRIGHTNESS_SLIDER, 1, UserHandle.USER_CURRENT) > 0;
         if (mBrightnessSliderPosition != null) {
-            boolean showSlider = Settings.Secure.getIntForUser(resolver,
-                    Settings.Secure.QS_SHOW_BRIGHTNESS_SLIDER, 1, UserHandle.USER_CURRENT) > 0;
             mBrightnessSliderPosition.setEnabled(showSlider);
+        }
+
+        mShowAutoBrightness = findPreference(KEY_SHOW_AUTO_BRIGHTNESS);
+        if (mShowAutoBrightness != null) {
+            boolean automaticAvailable = getContext().getResources().getBoolean(
+                    com.android.internal.R.bool.config_automatic_brightness_available);
+            if (automaticAvailable) {
+                mShowAutoBrightness.setEnabled(showSlider);
+            } else {
+                prefScreen.removePreference(mShowAutoBrightness);
+                mShowAutoBrightness = null;
+            }
         }
     }
 
@@ -62,6 +77,9 @@ public class QuickSettings extends SettingsPreferenceFragment implements
             int value = Integer.parseInt((String) newValue);
             if (mBrightnessSliderPosition != null) {
                 mBrightnessSliderPosition.setEnabled(value > 0);
+            }
+            if (mShowAutoBrightness != null) {
+                mShowAutoBrightness.setEnabled(value > 0);
             }
             return true;
         }

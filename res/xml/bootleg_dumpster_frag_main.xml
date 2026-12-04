@@ -145,7 +145,7 @@
 
         <Preference
             android:key="about_bootleggers_category"
-            android:icon="@drawable/ic_settings_bootlegdump"
+            android:icon="@drawable/ic_subcategory_about"
             android:title="@string/about_bootleg_title"
             android:summary="@string/about_bootleg_summary"
             android:fragment="com.bootleggers.dumpster.fragments.AboutBootleggers" />

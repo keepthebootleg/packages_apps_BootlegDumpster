@@ -18,11 +18,18 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/notifications_title">
 
-    <!-- Heads up -->
-    <com.bootleggers.support.preferences.GlobalSettingSwitchPreference
-        android:key="heads_up_notifications_enabled"
-        android:title="@string/heads_up_notifications_enabled_title"
-        android:summary="@string/heads_up_notifications_enabled_summary" />
+
+    <PreferenceCategory
+        android:key="notif_headsup_cat"
+        android:title="@string/subcategory_notification_heads_up">
+
+        <!-- Heads up -->
+        <com.bootleggers.support.preferences.GlobalSettingSwitchPreference
+            android:key="heads_up_notifications_enabled"
+            android:title="@string/heads_up_notifications_enabled_title"
+            android:summary="@string/heads_up_notifications_enabled_summary" />
+
+    </PreferenceCategory>
 
     <PreferenceCategory
         android:key="notif_incall_vib_cat"

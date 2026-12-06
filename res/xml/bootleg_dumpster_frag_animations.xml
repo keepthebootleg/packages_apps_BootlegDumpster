@@ -15,16 +15,16 @@
     android:title="@string/animations_title"
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
 
-    <com.android.settingslib.widget.FooterPreference
-        android:key="footer_anim_transparent_theme"
-        android:title="@string/animations_transparent_alert"
-        android:selectable="false"
-        settings:searchable="false"/>
-
      <com.bootleggers.support.preferences.SystemPropertySwitchPreference
         android:key="persist.sys.activity_anim_perf_override"
         android:title="@string/activity_anim_perf_override_title"
         android:summary="@string/activity_anim_perf_override_summary"
         android:defaultValue="false" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="footer_anim_transparent_theme"
+        android:title="@string/animations_transparent_alert"
+        android:selectable="false"
+        settings:searchable="false"/>
 
 </PreferenceScreen>

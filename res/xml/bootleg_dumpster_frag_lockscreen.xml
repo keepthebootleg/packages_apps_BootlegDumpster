@@ -18,23 +18,34 @@
     android:title="@string/lockscreen_title"
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
 
-     <com.bootleggers.support.preferences.SystemSettingSwitchPreference
-          android:key="lockscreen_battery_info"
-          android:title="@string/lockscreen_battery_info_title"
-          android:summary="@string/lockscreen_battery_info_summary"
-          android:defaultValue="true" />
+    <PreferenceCategory
+        android:key="lockscreen_interface_cat"
+        android:title="@string/subcategory_lockscreen_interface">
 
-     <com.bootleggers.support.preferences.SystemSettingSwitchPreference
-          android:key="lockscreen_enable_power_menu"
-          android:title="@string/lockscreen_enable_power_menu_title"
-          android:summary="@string/lockscreen_enable_power_menu_summary"
-          android:defaultValue="true" />
+          <com.bootleggers.support.preferences.SystemSettingSwitchPreference
+               android:key="lockscreen_battery_info"
+               android:title="@string/lockscreen_battery_info_title"
+               android:summary="@string/lockscreen_battery_info_summary"
+               android:defaultValue="true" />
 
-     <com.bootleggers.support.preferences.GlobalSettingSwitchPreference
-          android:key="wake_when_plugged_or_unplugged"
-          android:title="@string/wake_when_plugged_or_unplugged_title"
-          android:summary="@string/wake_when_plugged_or_unplugged_summary"
-          android:defaultValue="@*android:bool/config_unplugTurnsOnScreen"
-          settings:requiresConfig="@bool/config_show_top_level_battery" />
+     </PreferenceCategory>
 
+     <PreferenceCategory
+        android:key="lockscreen_misc_cat"
+        android:title="@string/category_misc_title">
+
+          <com.bootleggers.support.preferences.SystemSettingSwitchPreference
+               android:key="lockscreen_enable_power_menu"
+               android:title="@string/lockscreen_enable_power_menu_title"
+               android:summary="@string/lockscreen_enable_power_menu_summary"
+               android:defaultValue="true" />
+
+          <com.bootleggers.support.preferences.GlobalSettingSwitchPreference
+               android:key="wake_when_plugged_or_unplugged"
+               android:title="@string/wake_when_plugged_or_unplugged_title"
+               android:summary="@string/wake_when_plugged_or_unplugged_summary"
+               android:defaultValue="@*android:bool/config_unplugTurnsOnScreen"
+               settings:requiresConfig="@bool/config_show_top_level_battery" />
+
+     </PreferenceCategory>
 </PreferenceScreen>

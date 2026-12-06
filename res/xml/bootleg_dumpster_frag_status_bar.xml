@@ -60,16 +60,21 @@
 
     </PreferenceCategory>
 
-    <com.bootleggers.support.preferences.SystemSettingSwitchPreference
-        android:key="double_tap_sleep_gesture"
-        android:title="@string/double_tap_sleep_title"
-        android:summary="@string/double_tap_sleep_gesture_summary"
-        android:defaultValue="false" />
+    <PreferenceCategory
+        android:key="statusbar_misc_cat"
+        android:title="@string/category_misc_title">
 
-    <Preference
-        android:key="network_traffic_mode"
-        android:title="@string/network_traffic_settings_title"
-        android:summary="@string/network_traffic_settings_summary"
-        android:fragment="com.bootleggers.dumpster.fragments.NetworkTrafficSettings" />
+        <com.bootleggers.support.preferences.SystemSettingSwitchPreference
+            android:key="double_tap_sleep_gesture"
+            android:title="@string/double_tap_sleep_title"
+            android:summary="@string/double_tap_sleep_gesture_summary"
+            android:defaultValue="false" />
 
+        <Preference
+            android:key="network_traffic_mode"
+            android:title="@string/network_traffic_settings_title"
+            android:summary="@string/network_traffic_settings_summary"
+            android:fragment="com.bootleggers.dumpster.fragments.NetworkTrafficSettings" />
+
+    </PreferenceCategory>
 </PreferenceScreen>

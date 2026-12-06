@@ -18,29 +18,34 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/quicksettings_title">
 
-    <!-- Brightness slider in quick settings -->
-    <com.bootleggers.support.preferences.SecureSettingListPreference
-        android:key="qs_show_brightness_slider"
-        android:title="@string/qs_show_brightness_slider_title"
-        android:entries="@array/qs_show_brightness_slider_entries"
-        android:entryValues="@array/qs_show_brightness_slider_values"
-        android:defaultValue="1" />
+    <PreferenceCategory
+        android:key="qs_brightness_slider_cat"
+        android:title="@string/subcategory_quicksettings_brightness_slider">
 
-    <!-- Brightness slider position -->
-    <com.bootleggers.support.preferences.SecureSettingListPreference
-        android:key="qs_brightness_slider_position"
-        android:title="@string/qs_brightness_slider_position_title"
-        android:entries="@array/qs_brightness_slider_position_entries"
-        android:entryValues="@array/qs_brightness_slider_position_values"
-        android:defaultValue="0" />
+        <!-- Brightness slider in quick settings -->
+        <com.bootleggers.support.preferences.SecureSettingListPreference
+            android:key="qs_show_brightness_slider"
+            android:title="@string/qs_show_brightness_slider_title"
+            android:entries="@array/qs_show_brightness_slider_entries"
+            android:entryValues="@array/qs_show_brightness_slider_values"
+            android:defaultValue="1" />
 
-    <!-- Auto brightness slider -->
-    <com.bootleggers.support.preferences.SecureSettingSwitchPreference
-        android:key="qs_show_auto_brightness"
-        android:title="@string/status_bar_brightness_slider_auto_title"
-        android:summary="@string/status_bar_brightness_slider_auto_summary"
-        android:dependency="qs_show_brightness_slider"
-        settings:requiresConfig="@*android:bool/config_automatic_brightness_available"
-        android:defaultValue="true" />
+        <!-- Brightness slider position -->
+        <com.bootleggers.support.preferences.SecureSettingListPreference
+            android:key="qs_brightness_slider_position"
+            android:title="@string/qs_brightness_slider_position_title"
+            android:entries="@array/qs_brightness_slider_position_entries"
+            android:entryValues="@array/qs_brightness_slider_position_values"
+            android:defaultValue="0" />
 
+        <!-- Auto brightness slider -->
+        <com.bootleggers.support.preferences.SecureSettingSwitchPreference
+            android:key="qs_show_auto_brightness"
+            android:title="@string/status_bar_brightness_slider_auto_title"
+            android:summary="@string/status_bar_brightness_slider_auto_summary"
+            android:dependency="qs_show_brightness_slider"
+            settings:requiresConfig="@*android:bool/config_automatic_brightness_available"
+            android:defaultValue="true" />
+
+    </PreferenceCategory>
 </PreferenceScreen>

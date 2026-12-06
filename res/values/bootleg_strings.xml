@@ -19,6 +19,10 @@
     <string name="category_misc_title">Misc</string>
 
     <!-- Subcategories -->
+    <string name="subcategory_hwkeys_volume">Volume keys</string>
+    <string name="subcategory_lockscreen_interface">Interface</string>
+    <string name="subcategory_notification_heads_up">Heads up</string>
+    <string name="subcategory_quicksettings_brightness_slider">Brightness slider</string>
     <string name="subcategory_statusbar_icons">Icons</string>
     <string name="subcategory_statusbar_clock_date">Clock &amp; date</string>
 
